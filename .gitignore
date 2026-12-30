@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.databricks/
+.env
+.env.*
+.databrickscfg
+.DS_Store
+Thumbs.db
+query-profiles/
