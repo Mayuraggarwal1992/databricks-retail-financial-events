@@ -1,0 +1,14 @@
+# Optional Python snippet for src/pipeline/ingestion.py in an isolated Kafka exercise.
+# Replace ONLY the website() definition AND its decorator. Configure broker access first.
+# Example assumes a cluster already configured for the correct security protocol.
+# Supply the approved authentication options through your environment.
+@dp.append_flow(target="landed_order_events", name="website_kafka_v1")
+def website():
+    messages = (spark.readStream.format("kafka")
+        .option("kafka.bootstrap.servers", spark.conf.get("retail.brokers"))
+        .option("subscribe", "web-payments")
+        .option("startingOffsets", "earliest")
+        .load())
+    return web_adapter(messages.selectExpr(
+        "concat_ws(':','web-cluster-1',topic,cast(partition as string),cast(offset as string)) AS delivery_id",
+        "'kafka' AS batch_id", "timestamp AS received_at", "cast(value AS STRING) AS payload"))
